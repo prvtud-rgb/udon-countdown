@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Countdown</title>
+
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+    padding-top: 40px;
+  }
+
+  .number {
+    display: inline-block;
+    background: #1f3cff;
+    color: white;
+    font-size: 64px;
+    padding: 20px 18px;
+    margin: 5px;
+    border-radius: 8px;
+    min-width: 70px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- โลโก้ -->
+<div style="text-align:center; margin-bottom:20px;">
+  <img src="udon-airport.png" width="120">
+</div>
+
+<h2>Countdown ปี 2568 2,000,000 คน</h2>
+
+<div id="count">
+  <span class="number" id="num"></span>
+</div>
+
+<p id="time"></p>
+
+<script>
+let start = 0;
+let target = 2000000;
+
+setInterval(() => {
+  if (start < target) start += Math.floor(Math.random() * 5);
+  document.getElementById("num").innerText =
+    start.toLocaleString("th-TH");
+
+  const now = new Date();
+  document.getElementById("time").innerText =
+    now.toLocaleString("th-TH");
+}, 1000);
+</script>
+
+</body>
+</html>
